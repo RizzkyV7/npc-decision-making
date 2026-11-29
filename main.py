@@ -494,9 +494,7 @@ def run_scenarios():
 # =========================================================
 
 def run_simulation():
-    print("\n" + "#" * 76)
-    print(" LIVE SURVIVAL LOG / 6 CYCLE MONITOR")
-    print("#" * 76)
+    print("\nLIVE SURVIVAL LOG / 6 CYCLE MONITOR")
     agents = [
         ("Decision Tree", DecisionTreeAgent()),
         ("Behaviour Tree", BehaviourTreeAgent()),
