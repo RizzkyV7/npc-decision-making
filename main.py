@@ -479,11 +479,9 @@ def run_scenarios():
         ("Markov System", MarkovAgent(seed=21)),
     ]
 
-    print("\n" + "#" * 76)
-    print(" FIELD TEST / NPC DECISION REPORT")
-    print("#" * 76)
+    print("\nFIELD TEST / NPC DECISION REPORT")
     for index, (title, state) in enumerate(scenarios, start=1):
-        print(f"\n[ TEST {index:02d} ] {title.upper()}")
+        print(f"\nTest {index}: {title}")
         show_state(state)
         print("  HASIL KEPUTUSAN")
         for name, agent in agents:
@@ -520,9 +518,7 @@ def run_simulation():
     }
 
     for round_number, (description, enemy_distance, is_night) in events.items():
-        print(f"\n{'-' * 76}")
-        print(f" CYCLE {round_number:02d} :: {description.upper()}")
-        print("-" * 76)
+        print(f"\nCycle {round_number}: {description}")
         for name, agent in agents:
             state = states[name]
             if enemy_distance is not None:
@@ -569,16 +565,12 @@ def run_checks():
 
 
 def main():
-    print("\n" + "=" * 76)
-    print("        SURVIVAL SIMULATOR :: AUTONOMOUS NPC LAB")
-    print("        Decision Intelligence Console / Python")
-    print("=" * 76)
+    print("\nSURVIVAL SIMULATOR - NPC DECISION MAKING")
+    print("Decision Intelligence Console / Python\n")
     run_checks()
     run_scenarios()
     run_simulation()
-    print("\n" + "=" * 76)
-    print(" SESSION CLOSED - seluruh simulasi telah selesai.")
-    print("=" * 76)
+    print("\nSimulasi selesai.")
 
 
 if __name__ == "__main__":
