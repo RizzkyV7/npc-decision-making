@@ -275,20 +275,20 @@ class FuzzyLogicAgent:
         danger_high = membership_high(danger, 35, 75)
         danger_low = membership_low(danger, 20, 55)
         hunger_high = membership_high(state.hunger, 45, 80)
+        hunger_low = membership_low(state.hunger, 35, 65)
         stamina_low = membership_low(state.stamina, 25, 55)
         resource_low = 1.0 if state.materials < 5 else 0.0
 
         rules = [
             ("FLEE", min(health_critical, danger_high)),
             ("FLEE", min(1.0 if not state.has_weapon else 0.0, danger_high)),
-            ("DEFEND", min(health_safe, danger_high,
-                           1.0 if not state.has_weapon or state.stamina < 25 else 1.0)),
+            ("DEFEND", min(health_safe, danger_high)),
             ("ATTACK", min(health_safe, danger_high,
                            1.0 if state.has_weapon and state.stamina >= 25 else 0.0)),
             ("EAT", min(hunger_high, danger_low, 1.0 if state.food > 0 else 0.0)),
             ("FORAGE", min(hunger_high, danger_low, 1.0 if state.food <= 0 else 0.0)),
             ("REST", min(stamina_low, danger_low)),
-            ("GATHER", min(resource_low, danger_low,
+            ("GATHER", min(resource_low, danger_low, hunger_low,
                            1.0 if state.stamina >= 30 and not state.is_night else 0.0)),
             ("REST", 1.0 if state.is_night and danger_low > 0 else 0.0),
         ]
