@@ -1,7 +1,7 @@
 """
-Survival NPC Decision Making
-Empat pendekatan Game AI dengan Python Standard Library.
-Jalankan: python main.py
+Survival NPC Decision Making by Ananda Rizky
+Empat pendekatan Game AI dengan Python.
+cara jalankan: python main.py
 """
 from dataclasses import dataclass, replace
 from enum import Enum
