@@ -55,11 +55,3 @@ python main.py
 
 ## Catatan
 Program ini merupakan simulasi pengambilan keputusan NPC berbasis terminal (CMD), bukan game visual yang dapat dimainkan. Efek tindakan dibuat sederhana agar mekanisme keputusan setiap algoritma dapat diamati dan dipelajari.
-
-## Struktur repository
-
-~~~
-npc-decision-making/
-├── main.py
-└── README.md
-~~~
