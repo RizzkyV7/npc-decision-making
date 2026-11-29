@@ -42,7 +42,7 @@ Melarikan diri, menyerang, bertahan, makan, mencari makanan, istirahat, mengumpu
 
 ## Cara menjalankan
 
-Persyaratan: Python 3.8 atau lebih baru. Tidak perlu menginstal package tambahan.
+tulis/copy paste di CMD :
 
 ~~~bash
 python main.py
