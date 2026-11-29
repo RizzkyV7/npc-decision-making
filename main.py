@@ -262,9 +262,10 @@ class FuzzyLogicAgent:
         "FLEE": lambda x: trapezoidal(x, 0, 0, 12, 25),
         "DEFEND": lambda x: triangular(x, 18, 32, 46),
         "ATTACK": lambda x: triangular(x, 38, 52, 66),
-        "EAT": lambda x: triangular(x, 58, 70, 82),
-        "REST": lambda x: triangular(x, 74, 86, 96),
-        "GATHER": lambda x: trapezoidal(x, 88, 96, 100, 100),
+        "EAT": lambda x: triangular(x, 58, 68, 78),
+        "FORAGE": lambda x: triangular(x, 70, 80, 90),
+        "REST": lambda x: triangular(x, 82, 91, 98),
+        "GATHER": lambda x: trapezoidal(x, 92, 98, 100, 100),
     }
 
     def decide(self, state):
@@ -285,6 +286,7 @@ class FuzzyLogicAgent:
             ("ATTACK", min(health_safe, danger_high,
                            1.0 if state.has_weapon and state.stamina >= 25 else 0.0)),
             ("EAT", min(hunger_high, danger_low, 1.0 if state.food > 0 else 0.0)),
+            ("FORAGE", min(hunger_high, danger_low, 1.0 if state.food <= 0 else 0.0)),
             ("REST", min(stamina_low, danger_low)),
             ("GATHER", min(resource_low, danger_low,
                            1.0 if state.stamina >= 30 and not state.is_night else 0.0)),
@@ -315,9 +317,11 @@ class FuzzyLogicAgent:
             return Action.DEFEND
         if crisp < 57:
             return Action.ATTACK
-        if crisp < 75:
+        if crisp < 74:
             return Action.EAT
-        if crisp < 91:
+        if crisp < 84:
+            return Action.FORAGE
+        if crisp < 94:
             return Action.REST
         return Action.GATHER
 
