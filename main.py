@@ -32,12 +32,10 @@ class NPCState:
 
 
 def show_state(state):
-    print(
-        f"HP: {state.health:5.1f}% | Lapar: {state.hunger:5.1f}% | "
-        f"Stamina: {state.stamina:5.1f}% | Musuh: {state.enemy_distance:4.1f} m | "
-        f"Makanan: {state.food} | Material: {state.materials} | "
-        f"Malam: {'Ya' if state.is_night else 'Tidak'}"
-    )
+    print("  STATUS NPC")
+    print(f"  HP       [{state.health:6.1f}%]  Hunger [{state.hunger:6.1f}%]")
+    print(f"  Stamina  [{state.stamina:6.1f}%]  Enemy  [{state.enemy_distance:5.1f} m]")
+    print(f"  Inventory: food={state.food} | material={state.materials} | night={state.is_night}")
 
 
 # =========================================================
@@ -481,14 +479,16 @@ def run_scenarios():
         ("Markov System", MarkovAgent(seed=21)),
     ]
 
-    print("\n" + "=" * 76)
-    print("PERBANDINGAN KEPUTUSAN NPC PADA BERBAGAI SKENARIO")
-    print("=" * 76)
-    for title, state in scenarios:
-        print(f"\n{title}")
+    print("\n" + "#" * 76)
+    print(" FIELD TEST / NPC DECISION REPORT")
+    print("#" * 76)
+    for index, (title, state) in enumerate(scenarios, start=1):
+        print(f"\n[ TEST {index:02d} ] {title.upper()}")
         show_state(state)
+        print("  HASIL KEPUTUSAN")
         for name, agent in agents:
-            print(f"  {name:<16}: {agent.decide(state).value}")
+            action = agent.decide(state)
+            print(f"    {name:<16} -> {action.value}")
 
 
 # =========================================================
@@ -496,9 +496,9 @@ def run_scenarios():
 # =========================================================
 
 def run_simulation():
-    print("\n" + "=" * 76)
-    print("SIMULASI SURVIVAL NPC - 6 RONDE")
-    print("=" * 76)
+    print("\n" + "#" * 76)
+    print(" LIVE SURVIVAL LOG / 6 CYCLE MONITOR")
+    print("#" * 76)
     agents = [
         ("Decision Tree", DecisionTreeAgent()),
         ("Behaviour Tree", BehaviourTreeAgent()),
@@ -520,7 +520,9 @@ def run_simulation():
     }
 
     for round_number, (description, enemy_distance, is_night) in events.items():
-        print(f"\nRONDE {round_number}: {description}")
+        print(f"\n{'-' * 76}")
+        print(f" CYCLE {round_number:02d} :: {description.upper()}")
+        print("-" * 76)
         for name, agent in agents:
             state = states[name]
             if enemy_distance is not None:
@@ -533,11 +535,11 @@ def run_simulation():
             action = agent.decide(state)
             states[name] = apply_action(state, action)
             updated = states[name]
+            print(f"  [{name.upper():<16}] ACTION : {action.value}")
             print(
-                f"  {name:<16}: {action.value:<24} | "
-                f"HP {updated.health:5.1f} | Lapar {updated.hunger:5.1f} | "
-                f"Stamina {updated.stamina:5.1f} | Food {updated.food} | "
-                f"Material {updated.materials}"
+                f"   -> HP {updated.health:5.1f} | HUNGER {updated.hunger:5.1f} | "
+                f"ENERGY {updated.stamina:5.1f} | FOOD {updated.food} | "
+                f"MAT {updated.materials}"
             )
 
 
@@ -562,16 +564,21 @@ def run_checks():
     probabilities = markov.transition_probabilities(critical)
     assert abs(sum(probabilities.values()) - 1.0) < 1e-9
     assert all(value >= 0 for value in probabilities.values())
-    print("Pemeriksaan dasar berhasil.")
+    print("[OK] Semua agent menghasilkan aksi yang valid.")
+    print("[OK] Probabilitas transisi Markov valid dan berjumlah 1.0.")
 
 
 def main():
-    print("SURVIVAL NPC DECISION-MAKING SYSTEM")
-    print("Implementasi 4 pendekatan Game AI menggunakan Python")
+    print("\n" + "=" * 76)
+    print("        SURVIVAL SIMULATOR :: AUTONOMOUS NPC LAB")
+    print("        Decision Intelligence Console / Python")
+    print("=" * 76)
     run_checks()
     run_scenarios()
     run_simulation()
-    print("\nSimulasi selesai.")
+    print("\n" + "=" * 76)
+    print(" SESSION CLOSED - seluruh simulasi telah selesai.")
+    print("=" * 76)
 
 
 if __name__ == "__main__":
